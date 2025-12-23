@@ -1,0 +1,45 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: iam-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5439/iam_db
+    username: iam
+    password: iam
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    drop-first: false
+
+
+  security:
+    oauth2:
+      client:
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:9090/realms/microservice-realm
+        registration:
+          keycloak:
+            provider: keycloak
+            client-id: iam-service
+            client-secret: fBIS79j7mFPBhw7bj93MmTKl4j2aPEMB
+            client-name: iamservice
+            authorization-grant-type: authorization_code
+            scope: openid, profile, email
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/microservice-realm
+
+keycloak:
+  server-url: http://localhost:9090
+  realm: microservice-realm
+  client-id: iam-service
+  client-secret: fBIS79j7mFPBhw7bj93MmTKl4j2aPEMB
