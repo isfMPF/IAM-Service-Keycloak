@@ -9,12 +9,9 @@ import com.dsacademy.authenticationservice.dto.responsedto.UserResponseDto;
 import com.dsacademy.authenticationservice.dto.responsedto.UserUpdateResponseDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.oauth2.jwt.Jwt;
 
-import java.io.IOException;
 import java.util.Map;
 
 /**

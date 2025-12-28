@@ -17,6 +17,11 @@ public class SwaggerConfig {
 
     private static final String SECURITY_SCHEME_NAME = "bearerAuth";
 
+    /**
+     * Настраивает OpenAPI/Swagger документацию для IAM Service.
+     *
+     * @return объект {@link OpenAPI} с конфигурацией документации и схемой безопасности
+     */
     @Bean
     public OpenAPI customOpenAPI() {
         return new OpenAPI()
@@ -25,14 +30,13 @@ public class SwaggerConfig {
                         .version("1.0")
                         .description("""
                                 **Аутентификация в Swagger (JWT):**
-                                
                                 1. Выполните вход и получите **access token**
                                 2. В Swagger нажмите кнопку **Authorize**
                                 3. Введите JWT в формате:
-                                   `Bearer eyJhbGciOiJIUzI1NiJ9...`
-                                
+                                   `Bearer eyJhbGciOiJIUzI1NiJ9...
                                 После авторизации становятся доступны защищённые эндпоинты API.
-                                """)
+                                """
+                        )
                 )
                 .components(new Components()
                         .addSecuritySchemes(SECURITY_SCHEME_NAME, new SecurityScheme()
