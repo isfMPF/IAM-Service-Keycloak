@@ -5,12 +5,7 @@ import lombok.*;
 /**
  * DTO для ответа с JWT-токенами и временем их жизни.
  */
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
-@Builder
+@Data
 public class TokenResponseDto {
     private String accessToken;
     private String refreshToken;

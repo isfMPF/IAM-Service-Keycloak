@@ -1,5 +1,6 @@
 package com.dsacademy.authenticationservice.controller.interfaces;
 
+import com.dsacademy.authenticationservice.dto.requestdto.LoginRequestDto;
 import com.dsacademy.authenticationservice.dto.requestdto.RegistryRequestDto;
 import com.dsacademy.authenticationservice.dto.requestdto.UpdateUserRequestDto;
 import com.dsacademy.authenticationservice.dto.responsedto.LoginResponseDto;
@@ -44,37 +45,22 @@ public interface UserApiInterface {
     /**
      * Перенаправление на Keycloak для авторизации.
      *
-     * @param response HTTP ответ для редиректа
+     * @param dto DTO с данными входа
      * @return {@link ResponseEntity} с HTTP статусом (редирект)
      */
     @Operation(summary = "Авторизация пользователя через Keycloak")
-    ResponseEntity<Void> login(HttpServletResponse response) throws IOException;
+    ResponseEntity<LoginResponseDto> login(LoginRequestDto dto);
 
     /**
-     * Callback после авторизации на Keycloak.
+     * Обновляет access token по refresh token из тела запроса.
      *
-     * @param code код авторизации
-     * @return access и refresh токены пользователя
+     * @param body тело запроса, содержащее refresh token
+     * @return {@link ResponseEntity} с обновлёнными токенами
      */
-    @Operation(summary = "Callback после авторизации Keycloak")
-    ResponseEntity<LoginResponseDto> callback(String code);
+    @Operation(
+            summary = "Обновление access token",
+            description = "Обновляет access token с использованием refresh token, переданного в теле запроса"
+    )
+    ResponseEntity<TokenResponseDto> refreshToken(Map<String, String> body);
 
-    /**
-     * Обновление access token по refresh token из cookie.
-     *
-     * @param request  HTTP запрос
-     * @param response HTTP ответ
-     * @return новые токены
-     */
-    @Operation(summary = "Обновление access token по refresh token")
-    ResponseEntity<TokenResponseDto> refreshToken(HttpServletRequest request, HttpServletResponse response);
-
-    /**
-     * Обновление access token по refresh token из тела запроса (тестовый метод только для Postman).
-     *
-     * @param body карта с refresh token
-     * @return новые токены
-     */
-    @Operation(summary = "Тестовое обновление access token по refresh token (тестовый метод только для Postman)")
-    ResponseEntity<TokenResponseDto> refreshTokenTest(Map<String, String> body);
 }

@@ -1,5 +1,6 @@
 package com.dsacademy.authenticationservice.service.impl;
 
+import com.dsacademy.authenticationservice.config.KeycloakProperties;
 import com.dsacademy.authenticationservice.dto.requestdto.RegistryRequestDto;
 import com.dsacademy.authenticationservice.dto.requestdto.UpdateUserRequestDto;
 import com.dsacademy.authenticationservice.dto.responsedto.LoginResponseDto;
@@ -15,7 +16,6 @@ import com.dsacademy.authenticationservice.repository.UserRepository;
 import com.dsacademy.authenticationservice.service.KeycloakUserService;
 import com.dsacademy.authenticationservice.service.UserService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -23,11 +23,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
-import org.springframework.web.util.UriComponentsBuilder;
 
 import java.time.LocalDateTime;
 import java.util.Map;
-import java.util.UUID;
 
 /**
  * Реализация сервиса {@link UserService} для управления пользователями
@@ -41,20 +39,7 @@ public class UserServiceImpl implements UserService {
     private final KeycloakUserService keycloakUserService;
     private final PasswordEncoder passwordEncoder;
     private final RestClient restClient;
-
-    @Value("${keycloak.server-url}")
-    private String serverUrl;
-
-    @Value("${keycloak.realm}")
-    private String realm;
-
-    @Value("${keycloak.client-id}")
-    private String clientId;
-
-    @Value("${keycloak.client-secret}")
-    private String clientSecret;
-
-    private static final String REDIRECT_URI = "http://localhost:8085/api/v1/auth/callback";
+    private final KeycloakProperties keycloakProps;
 
     @Override
     public UserResponseDto registerUser(RegistryRequestDto requestDto) {
@@ -85,49 +70,36 @@ public class UserServiceImpl implements UserService {
         return UserMapper.toUpdateResponseDto(updatedUser);
     }
 
-    @Override
-    public String getKeycloakLoginUrl() {
-        String authorizationEndpoint = serverUrl + "/realms/" + realm + "/protocol/openid-connect/auth";
-
-        return UriComponentsBuilder.fromUriString(authorizationEndpoint)
-                .queryParam("client_id", clientId)
-                .queryParam("redirect_uri", REDIRECT_URI)
-                .queryParam("response_type", "code")
-                .queryParam("scope", "openid profile email")
-                .queryParam("state", UUID.randomUUID().toString())
-                .build()
-                .encode()
-                .toUriString();
-    }
 
     @Override
-    public LoginResponseDto handleKeycloakCallback(String code) {
-        String tokenUrl = serverUrl + "/realms/" + realm + "/protocol/openid-connect/token";
+    public LoginResponseDto loginWithPassword(String username, String password) {
+        String tokenUrl = keycloakProps.getServerUrl() + "/realms/" + keycloakProps.getRealm() + "/protocol/openid-connect/token";
 
         MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
-        body.add("grant_type", "authorization_code");
-        body.add("client_id", clientId);
-        body.add("client_secret", clientSecret);
-        body.add("code", code);
-        body.add("redirect_uri", REDIRECT_URI);
+        body.add("grant_type", "password");
+        body.add("client_id", keycloakProps.getClientId());
+        body.add("client_secret", keycloakProps.getClientSecret());
+        body.add("username", username);
+        body.add("password", password);
+        body.add("scope", "openid profile email");
 
-        Map<String, Object> responseBody = callKeycloakTokenEndpoint(tokenUrl, body);
+        Map<String, Object> response = callKeycloakTokenEndpoint(tokenUrl, body);
 
         return LoginResponseDto.builder()
-                .accessToken((String) responseBody.get("access_token"))
-                .refreshToken((String) responseBody.get("refresh_token"))
-                .expiresIn(getLongValue(responseBody, "expires_in"))
+                .accessToken((String) response.get("access_token"))
+                .refreshToken((String) response.get("refresh_token"))
+                .expiresIn(getLongValue(response, "expires_in"))
                 .build();
     }
 
     @Override
     public TokenResponseDto refreshAccessToken(String refreshToken) {
-        String tokenUrl = serverUrl + "/realms/" + realm + "/protocol/openid-connect/token";
+        String tokenUrl = keycloakProps.getServerUrl() + "/realms/" + keycloakProps.getRealm() + "/protocol/openid-connect/token";
 
         MultiValueMap<String, String> body = new LinkedMultiValueMap<>();
         body.add("grant_type", "refresh_token");
-        body.add("client_id", clientId);
-        body.add("client_secret", clientSecret);
+        body.add("client_id", keycloakProps.getClientId());
+        body.add("client_secret", keycloakProps.getClientSecret());
         body.add("refresh_token", refreshToken);
 
         Map<String, Object> responseBody = callKeycloakTokenEndpoint(tokenUrl, body);

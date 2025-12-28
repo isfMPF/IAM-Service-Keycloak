@@ -31,7 +31,7 @@ services:
     depends_on:
       - postgres
     volumes:
-      - ./keycloak/microservice-realm-config.json:/opt/keycloak/data/import/microservice-realm-config.json
+      - ./keycloak:/opt/keycloak/data/import
     networks:
       - keycloak_net
 

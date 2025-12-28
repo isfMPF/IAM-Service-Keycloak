@@ -38,6 +38,7 @@ public class KeycloakUserServiceImpl implements KeycloakUserService {
 
         Response response = keycloak.realm(realm).users().create(userRep);
         if (response.getStatus() != CREATED_CODE) {
+            userRepository.delete(user);
             throw new UserCreateErrorException("Ошибка создания пользователя: " + response.getStatus());
         }
 

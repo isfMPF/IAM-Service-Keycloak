@@ -7,11 +7,7 @@ import java.time.LocalDateTime;
 /**
  * DTO для ответа с данными пользователя.
  */
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
+@Data
 public class UserResponseDto {
 
     private Long id;

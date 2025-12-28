@@ -29,12 +29,6 @@ public interface UserService {
      */
     UserUpdateResponseDto updateUser(String keycloakId, UpdateUserRequestDto dto);
 
-    /**
-     * Формирует URL для авторизации через Keycloak.
-     *
-     * @return URL для перенаправления пользователя на Keycloak
-     */
-    String getKeycloakLoginUrl();
 
     /**
      * Обновляет access token по refresh token.
@@ -44,13 +38,14 @@ public interface UserService {
      */
     TokenResponseDto refreshAccessToken(String refreshToken);
 
-    /**
-     * Обрабатывает callback от Keycloak после авторизации.
-     *
-     * @param code код авторизации от Keycloak
-     * @return DTO с access и refresh токенами
-     */
-    LoginResponseDto handleKeycloakCallback(String code);
 
+    /**
+     * Выполняет аутентификацию пользователя по логину и паролю.
+     *
+     * @param username имя пользователя
+     * @param password пароль пользователя
+     * @return DTO с access и refresh токенами и временем их жизни
+     */
+    LoginResponseDto loginWithPassword(String username, String password);
 
 }

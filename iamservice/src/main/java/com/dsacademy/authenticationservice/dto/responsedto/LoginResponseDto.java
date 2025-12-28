@@ -5,12 +5,7 @@ import lombok.*;
 /**
  * DTO для ответа при успешной аутентификации пользователя.
  */
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
-@Builder
+@Data
 public class LoginResponseDto {
 
     private String accessToken;

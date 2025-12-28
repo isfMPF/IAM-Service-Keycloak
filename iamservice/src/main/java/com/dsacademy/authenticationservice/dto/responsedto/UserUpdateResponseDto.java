@@ -8,11 +8,7 @@ import java.time.LocalDateTime;
 /**
  * DTO для ответа с обновлёнными данными пользователя.
  */
-@Getter
-@Setter
-@NoArgsConstructor
-@AllArgsConstructor
-@ToString
+@Data
 public class UserUpdateResponseDto {
 
     private Long id;

@@ -9,7 +9,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Конфигурационный класс для настройки OpenAPI/Swagger документации.
+ * Конфигурация Swagger/OpenAPI для документирования REST API
+ * с использованием JWT Bearer Authentication.
  */
 @Configuration
 public class SwaggerConfig {
@@ -23,14 +24,14 @@ public class SwaggerConfig {
                         .title("IAM Service API")
                         .version("1.0")
                         .description("""
-                                **Авторизация в Swagger:**
+                                **Аутентификация в Swagger (JWT):**
                                 
-                                1. Откройте в браузере: http://localhost:8085/api/v1/auth/login
-                                2. Залогиньтесь в Keycloak
-                                3. После редиректа на /callback скопируйте **accessToken** из JSON-ответа
-                                4. В Swagger нажмите "Authorize" → введите: ваш_access_token
+                                1. Выполните вход и получите **access token**
+                                2. В Swagger нажмите кнопку **Authorize**
+                                3. Введите JWT в формате:
+                                   `Bearer eyJhbGciOiJIUzI1NiJ9...`
                                 
-                                Теперь можно тестировать защищённые эндпоинты (например /update).
+                                После авторизации становятся доступны защищённые эндпоинты API.
                                 """)
                 )
                 .components(new Components()
@@ -38,7 +39,7 @@ public class SwaggerConfig {
                                 .type(SecurityScheme.Type.HTTP)
                                 .scheme("bearer")
                                 .bearerFormat("JWT")
-                                .description("Введите токен в формате: eyJhbGciOi...")
+                                .description("JWT access token")
                         )
                 )
                 .addSecurityItem(new SecurityRequirement().addList(SECURITY_SCHEME_NAME));
