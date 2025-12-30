@@ -43,7 +43,6 @@ public class UserController implements UserApiInterface {
 
     @Override
     @PostMapping("/update")
-    @PreAuthorize("hasRole('STUDENT')")
     public ResponseEntity<UserUpdateResponseDto> update(
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody UpdateUserRequestDto dto) {

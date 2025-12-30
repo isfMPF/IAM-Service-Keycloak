@@ -20,6 +20,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
@@ -37,18 +38,17 @@ public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
     private final KeycloakUserService keycloakUserService;
-    private final PasswordEncoder passwordEncoder;
     private final RestClient restClient;
     private final KeycloakProperties keycloakProps;
 
     @Override
+    @Transactional
     public UserResponseDto registerUser(RegistryRequestDto requestDto) {
 
         userRepository.findByEmail(requestDto.getEmail()).ifPresent(u -> {
             throw new UserEmailAlreadyExistsException("Пользователь с таким email уже существует");
         });
         User user = UserMapper.toEntity(requestDto);
-        user.setPassword(passwordEncoder.encode(requestDto.getPassword()));
         User savedUser = userRepository.save(user);
         keycloakUserService.createKeycloakUser(savedUser, requestDto.getPassword());
         return UserMapper.toResponseDto(savedUser);
