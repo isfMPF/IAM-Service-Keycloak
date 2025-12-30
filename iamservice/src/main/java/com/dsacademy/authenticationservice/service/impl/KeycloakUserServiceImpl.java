@@ -1,5 +1,6 @@
 package com.dsacademy.authenticationservice.service.impl;
 
+import com.dsacademy.authenticationservice.config.KeycloakProperties;
 import com.dsacademy.authenticationservice.entity.User;
 import com.dsacademy.authenticationservice.entity.enums.Role;
 import com.dsacademy.authenticationservice.exception.UserCreateErrorException;
@@ -13,7 +14,6 @@ import org.keycloak.admin.client.resource.UserResource;
 import org.keycloak.representations.idm.CredentialRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.Collections;
@@ -29,20 +29,18 @@ public class KeycloakUserServiceImpl implements KeycloakUserService {
     private final UserRepository userRepository;
     private final Keycloak keycloak;
     private static final Integer CREATED_CODE = 201;
-    @Value("${keycloak.realm}")
-    private String realm;
+    private final KeycloakProperties properties;
 
     @Override
     public void createKeycloakUser(User user, String password) {
         UserRepresentation userRep = getUserRepresentation(user);
 
-        Response response = keycloak.realm(realm).users().create(userRep);
+        Response response = keycloak.realm(properties.getRealm()).users().create(userRep);
         if (response.getStatus() != CREATED_CODE) {
-            userRepository.delete(user);
             throw new UserCreateErrorException("Ошибка создания пользователя: " + response.getStatus());
         }
 
-        String userId = keycloak.realm(realm)
+        String userId = keycloak.realm(properties.getRealm())
                 .users()
                 .search(user.getUsername())
                 .getFirst()
@@ -59,15 +57,15 @@ public class KeycloakUserServiceImpl implements KeycloakUserService {
     @Override
     public void updateKeycloakUser(User user) {
 
-        List<UserRepresentation> users = keycloak.realm(realm).users().search(user.getUsername());
+        List<UserRepresentation> users = keycloak.realm(properties.getRealm()).users().search(user.getUsername());
         if (users.isEmpty()) {
             throw new UserNotFoundException("Пользователь не найден в Keycloak");
         }
         String keycloakUserId = users.getFirst().getId();
-        UserRepresentation userRep = keycloak.realm(realm).users().get(keycloakUserId).toRepresentation();
+        UserRepresentation userRep = keycloak.realm(properties.getRealm()).users().get(keycloakUserId).toRepresentation();
         userRep.setFirstName(user.getFirstName());
         userRep.setLastName(user.getLastName());
-        keycloak.realm(realm).users().get(keycloakUserId).update(userRep);
+        keycloak.realm(properties.getRealm()).users().get(keycloakUserId).update(userRep);
 
     }
 
@@ -78,12 +76,12 @@ public class KeycloakUserServiceImpl implements KeycloakUserService {
      */
     private void assignRole(String userId) {
 
-        RoleRepresentation studentRole = keycloak.realm(realm)
+        RoleRepresentation studentRole = keycloak.realm(properties.getRealm())
                 .roles()
                 .get(String.valueOf(Role.STUDENT))
                 .toRepresentation();
 
-        keycloak.realm(realm)
+        keycloak.realm(properties.getRealm())
                 .users()
                 .get(userId)
                 .roles()
@@ -120,7 +118,7 @@ public class KeycloakUserServiceImpl implements KeycloakUserService {
         credential.setValue(password);
         credential.setTemporary(false);
 
-        keycloak.realm(realm)
+        keycloak.realm(properties.getRealm())
                 .users()
                 .get(userId)
                 .resetPassword(credential);
@@ -132,7 +130,7 @@ public class KeycloakUserServiceImpl implements KeycloakUserService {
      * @param userId ID пользователя в Keycloak
      */
     private void clearRequiredActions(String userId) {
-        UserResource userResource = keycloak.realm(realm).users().get(userId);
+        UserResource userResource = keycloak.realm(properties.getRealm()).users().get(userId);
         UserRepresentation user = userResource.toRepresentation();
 
         user.setRequiredActions(Collections.emptyList());
