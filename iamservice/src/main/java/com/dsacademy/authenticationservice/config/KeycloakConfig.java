@@ -9,6 +9,8 @@ import org.springframework.context.annotation.Configuration;
 
 /**
  * Конфигурация клиента Keycloak для взаимодействия с Keycloak Admin API.
+ *
+ * @author Pochoev M.
  */
 @Configuration
 @RequiredArgsConstructor

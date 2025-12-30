@@ -4,6 +4,8 @@ import lombok.NoArgsConstructor;
 
 /**
  * Исключение, выбрасываемое при попытке обращения к несуществующему пользователю.
+ *
+ * @author Pochoev M.
  */
 @NoArgsConstructor
 public class UserNotFoundException extends RuntimeException {

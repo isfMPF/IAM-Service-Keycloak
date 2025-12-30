@@ -4,6 +4,8 @@ import lombok.NoArgsConstructor;
 
 /**
  * Исключение, выбрасываемое при ошибках аутентификации пользователя.
+ *
+ * @author Pochoev M.
  */
 @NoArgsConstructor
 public class LoginErrorException extends RuntimeException {

@@ -11,6 +11,8 @@ import org.springframework.context.annotation.Configuration;
 /**
  * Конфигурация Swagger/OpenAPI для документирования REST API
  * с использованием JWT Bearer Authentication.
+ *
+ * @author Pochoev M.
  */
 @Configuration
 public class SwaggerConfig {

@@ -4,6 +4,8 @@ import lombok.NoArgsConstructor;
 
 /**
  * Исключение, выбрасываемое при несанкционированном доступе.
+ *
+ * @author Pochoev M.
  */
 @NoArgsConstructor
 public class UnauthorizedException extends RuntimeException {

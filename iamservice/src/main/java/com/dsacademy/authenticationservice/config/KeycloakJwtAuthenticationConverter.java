@@ -13,6 +13,8 @@ import java.util.stream.Collectors;
 /**
  * Преобразует роли из JWT-токена Keycloak
  * в список прав доступа Spring Security.
+ *
+ * @author Pochoev M.
  */
 public class KeycloakJwtAuthenticationConverter implements Converter<Jwt, Collection<GrantedAuthority>> {
 

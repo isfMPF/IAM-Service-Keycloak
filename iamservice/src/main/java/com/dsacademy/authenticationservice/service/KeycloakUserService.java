@@ -4,6 +4,8 @@ import com.dsacademy.authenticationservice.entity.User;
 
 /**
  * Сервис для управления пользователями в Keycloak.
+ *
+ * @author Pochoev M.
  */
 public interface KeycloakUserService {
 

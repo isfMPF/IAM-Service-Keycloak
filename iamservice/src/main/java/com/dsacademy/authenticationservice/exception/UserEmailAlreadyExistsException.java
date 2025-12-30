@@ -4,6 +4,8 @@ import lombok.NoArgsConstructor;
 
 /**
  * Исключение, выбрасываемое при попытке создания пользователя с уже существующим email.
+ *
+ * @author Pochoev M.
  */
 @NoArgsConstructor
 public class UserEmailAlreadyExistsException extends RuntimeException {

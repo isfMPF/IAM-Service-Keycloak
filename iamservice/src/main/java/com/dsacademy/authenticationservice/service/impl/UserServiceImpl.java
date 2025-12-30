@@ -30,6 +30,8 @@ import java.util.Map;
 /**
  * Реализация сервиса {@link UserService} для управления пользователями
  * и интеграции с Keycloak.
+ *
+ * @author Pochoev M.
  */
 @Service
 @RequiredArgsConstructor

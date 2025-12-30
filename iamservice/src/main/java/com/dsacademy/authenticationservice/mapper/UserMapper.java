@@ -10,6 +10,8 @@ import java.time.LocalDateTime;
 
 /**
  * Маппер для преобразования между сущностью {@link User} и DTO.
+ *
+ * @author Pochoev M.
  */
 public class UserMapper {
 

@@ -9,6 +9,8 @@ import com.dsacademy.authenticationservice.dto.responsedto.UserUpdateResponseDto
 
 /**
  * Сервис для управления пользователями и работы с Keycloak.
+ *
+ * @author Pochoev M.
  */
 public interface UserService {
 

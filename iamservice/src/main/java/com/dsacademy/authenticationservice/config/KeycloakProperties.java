@@ -8,8 +8,8 @@ import org.springframework.validation.annotation.Validated;
 
 /**
  * Конфигурационные свойства для подключения к Keycloak.
- * <p>
- * Загружаются из application.yml с префиксом {@code keycloak}.
+ *
+ * @author Pochoev M.
  */
 @ConfigurationProperties(prefix = "keycloak")
 @Validated

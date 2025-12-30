@@ -11,6 +11,8 @@ import java.time.LocalDateTime;
 
 /**
  * Сущность пользователя.
+ *
+ * @author Pochoev M.
  */
 @Entity
 @Table(name = "users")

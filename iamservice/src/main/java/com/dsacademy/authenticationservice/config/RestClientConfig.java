@@ -7,6 +7,8 @@ import org.springframework.web.client.RestClient;
 
 /**
  * Конфигурация клиента для выполнения HTTP-запросов.
+ *
+ * @author Pochoev M.
  */
 @Configuration
 public class RestClientConfig {

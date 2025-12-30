@@ -8,6 +8,8 @@ import java.util.Optional;
 
 /**
  * Репозиторий для работы с сущностью {@link User}.
+ *
+ * @author Pochoev M.
  */
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {

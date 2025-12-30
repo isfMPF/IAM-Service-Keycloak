@@ -25,6 +25,8 @@ import java.util.Map;
 
 /**
  * Контроллер для работы с пользователями и авторизацией через Keycloak.
+ *
+ * @author Pochoev M.
  */
 @RestController
 @RequestMapping("/api/v1/auth")

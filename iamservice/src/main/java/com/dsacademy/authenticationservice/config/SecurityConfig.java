@@ -13,8 +13,8 @@ import org.springframework.security.web.SecurityFilterChain;
 
 /**
  * Конфигурация безопасности приложения.
- * <p>
- * Использует JWT-аутентификацию через Keycloak.
+ *
+ * @author Pochoev M.
  */
 @Configuration
 @EnableWebSecurity

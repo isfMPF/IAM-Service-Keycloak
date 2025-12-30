@@ -4,6 +4,8 @@ import lombok.NoArgsConstructor;
 
 /**
  * Исключение, выбрасываемое при ошибке создания пользователя.
+ *
+ * @author Pochoev M.
  */
 @NoArgsConstructor
 public class UserCreateErrorException extends RuntimeException {

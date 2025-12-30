@@ -21,6 +21,8 @@ import java.util.List;
 
 /**
  * Реализация сервиса {@link KeycloakUserService} для управления пользователями в Keycloak.
+ *
+ * @author Pochoev M.
  */
 @Service
 @RequiredArgsConstructor
