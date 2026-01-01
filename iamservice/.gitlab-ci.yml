@@ -1,0 +1,20 @@
+image: gradle:9.2.1-jdk21
+
+stages:
+  - build
+  - test
+
+build:
+  stage: build
+  image: eclipse-temurin:21
+  script:
+    - ./gradlew clean build
+  artifacts:
+    paths:
+      - build/libs/
+
+test:
+  stage: test
+  image: eclipse-temurin:21
+  script:
+    - ./gradlew test
