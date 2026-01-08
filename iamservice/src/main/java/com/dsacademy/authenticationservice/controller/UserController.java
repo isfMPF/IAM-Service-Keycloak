@@ -9,7 +9,7 @@ import com.dsacademy.authenticationservice.dto.responsedto.TokenResponseDto;
 import com.dsacademy.authenticationservice.dto.responsedto.UserResponseDto;
 import com.dsacademy.authenticationservice.dto.responsedto.UserUpdateResponseDto;
 import com.dsacademy.authenticationservice.exception.UnauthorizedException;
-import com.dsacademy.authenticationservice.service.UserService;
+import com.dsacademy.authenticationservice.service.UserApplicationService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -33,12 +33,12 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class UserController implements UserApiInterface {
 
-    private final UserService userService;
+    private final UserApplicationService userService;
 
     @Override
     @PostMapping("/register")
     public ResponseEntity<UserResponseDto> register(@Valid @RequestBody RegistryRequestDto dto) {
-        UserResponseDto user = userService.registerUser(dto);
+        UserResponseDto user = userService.register(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(user);
     }
 
@@ -56,7 +56,7 @@ public class UserController implements UserApiInterface {
     @Override
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDto> login(@RequestBody LoginRequestDto dto) {
-        LoginResponseDto tokens = userService.loginWithPassword(dto.getUsername(), dto.getPassword());
+        LoginResponseDto tokens = userService.login(dto.getUsername(), dto.getPassword());
         return ResponseEntity.ok(tokens);
     }
 
@@ -68,7 +68,7 @@ public class UserController implements UserApiInterface {
         if (refreshToken == null || refreshToken.isBlank()) {
             throw new UnauthorizedException("Refresh token отсутствует");
         }
-        TokenResponseDto newTokens = userService.refreshAccessToken(refreshToken);
+        TokenResponseDto newTokens = userService.getNewAccessToken(refreshToken);
         return ResponseEntity.ok(TokenResponseDto.builder()
                 .accessToken(newTokens.getAccessToken())
                 .expiresIn(newTokens.getExpiresIn())

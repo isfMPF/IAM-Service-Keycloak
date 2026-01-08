@@ -5,7 +5,6 @@ import com.dsacademy.authenticationservice.entity.User;
 import com.dsacademy.authenticationservice.entity.enums.Role;
 import com.dsacademy.authenticationservice.exception.UserCreateErrorException;
 import com.dsacademy.authenticationservice.exception.UserNotFoundException;
-import com.dsacademy.authenticationservice.repository.UserRepository;
 import com.dsacademy.authenticationservice.service.KeycloakUserService;
 import jakarta.ws.rs.core.Response;
 import lombok.RequiredArgsConstructor;
@@ -28,13 +27,13 @@ import java.util.List;
 @RequiredArgsConstructor
 public class KeycloakUserServiceImpl implements KeycloakUserService {
 
-    private final UserRepository userRepository;
+
     private final Keycloak keycloak;
     private static final Integer CREATED_CODE = 201;
     private final KeycloakProperties properties;
 
     @Override
-    public void createKeycloakUser(User user, String password) {
+    public String createKeycloakUser(User user, String password) {
         UserRepresentation userRep = getUserRepresentation(user);
 
         Response response = keycloak.realm(properties.getRealm()).users().create(userRep);
@@ -48,12 +47,12 @@ public class KeycloakUserServiceImpl implements KeycloakUserService {
                 .getFirst()
                 .getId();
 
-        user.setKeycloakId(userId);
-        userRepository.save(user);
 
         setPassword(userId, password);
         clearRequiredActions(userId);
         assignRole(userId);
+
+        return userId;
     }
 
     @Override

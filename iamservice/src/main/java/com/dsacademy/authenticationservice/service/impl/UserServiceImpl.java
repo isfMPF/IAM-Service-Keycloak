@@ -5,15 +5,12 @@ import com.dsacademy.authenticationservice.dto.requestdto.RegistryRequestDto;
 import com.dsacademy.authenticationservice.dto.requestdto.UpdateUserRequestDto;
 import com.dsacademy.authenticationservice.dto.responsedto.LoginResponseDto;
 import com.dsacademy.authenticationservice.dto.responsedto.TokenResponseDto;
-import com.dsacademy.authenticationservice.dto.responsedto.UserResponseDto;
-import com.dsacademy.authenticationservice.dto.responsedto.UserUpdateResponseDto;
 import com.dsacademy.authenticationservice.entity.User;
 import com.dsacademy.authenticationservice.exception.UnauthorizedException;
 import com.dsacademy.authenticationservice.exception.UserEmailAlreadyExistsException;
 import com.dsacademy.authenticationservice.exception.UserNotFoundException;
 import com.dsacademy.authenticationservice.mapper.UserMapper;
 import com.dsacademy.authenticationservice.repository.UserRepository;
-import com.dsacademy.authenticationservice.service.KeycloakUserService;
 import com.dsacademy.authenticationservice.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.ParameterizedTypeReference;
@@ -38,26 +35,23 @@ import java.util.Map;
 public class UserServiceImpl implements UserService {
 
     private final UserRepository userRepository;
-    private final KeycloakUserService keycloakUserService;
     private final RestClient restClient;
     private final KeycloakProperties keycloakProps;
 
     @Override
     @Transactional
-    public UserResponseDto registerUser(RegistryRequestDto requestDto) {
+    public User registerUser(RegistryRequestDto requestDto) {
 
         userRepository.findByEmail(requestDto.getEmail()).ifPresent(u -> {
             throw new UserEmailAlreadyExistsException("Пользователь с таким email уже существует");
         });
         User user = UserMapper.toEntity(requestDto);
-        User savedUser = userRepository.save(user);
-        keycloakUserService.createKeycloakUser(savedUser, requestDto.getPassword());
-        return UserMapper.toResponseDto(savedUser);
+        return userRepository.save(user);
     }
 
     @Override
     @Transactional
-    public UserUpdateResponseDto updateUser(String keycloakId, UpdateUserRequestDto dto) {
+    public User updateUser(String keycloakId, UpdateUserRequestDto dto) {
         User user = userRepository.findByKeycloakId(keycloakId)
                 .orElseThrow(() -> new UserNotFoundException("Пользователь не найден"));
         if (dto.getFirstName() != null) {
@@ -67,9 +61,7 @@ public class UserServiceImpl implements UserService {
             user.setLastName(dto.getLastName());
         }
         user.setUpdatedAt(LocalDateTime.now());
-        User updatedUser = userRepository.save(user);
-        keycloakUserService.updateKeycloakUser(updatedUser);
-        return UserMapper.toUpdateResponseDto(updatedUser);
+        return userRepository.save(user);
     }
 
 
@@ -92,6 +84,11 @@ public class UserServiceImpl implements UserService {
                 .refreshToken((String) response.get("refresh_token"))
                 .expiresIn(getLongValue(response, "expires_in"))
                 .build();
+    }
+
+    @Override
+    public void save(User user) {
+        userRepository.save(user);
     }
 
     @Override

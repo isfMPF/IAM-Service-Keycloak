@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 
 /**
  * DTO для ответа с данными пользователя.
+ *
+ * @author Pochoev M.
  */
 @Data
 public class UserResponseDto {

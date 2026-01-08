@@ -16,6 +16,8 @@ import java.util.Map;
 
 /**
  * Интерфейс API для работы с пользователями и авторизацией через Keycloak.
+ *
+ * @author Pochoev M.
  */
 @Tag(name = "User API", description = "Операции для регистрации, обновления пользователей и работы с токенами")
 public interface UserApiInterface {

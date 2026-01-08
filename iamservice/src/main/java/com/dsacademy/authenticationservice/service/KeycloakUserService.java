@@ -14,8 +14,9 @@ public interface KeycloakUserService {
      *
      * @param user     сущность пользователя
      * @param password пароль пользователя
+     * @return ID пользователя
      */
-    void createKeycloakUser(User user, String password);
+    String createKeycloakUser(User user, String password);
 
     /**
      * Обновляет данные пользователя в Keycloak.
