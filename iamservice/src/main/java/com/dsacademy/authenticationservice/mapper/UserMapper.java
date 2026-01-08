@@ -1,6 +1,7 @@
 package com.dsacademy.authenticationservice.mapper;
 
 import com.dsacademy.authenticationservice.dto.requestdto.RegistryRequestDto;
+import com.dsacademy.authenticationservice.dto.requestdto.UserRequestDto;
 import com.dsacademy.authenticationservice.dto.responsedto.UserResponseDto;
 import com.dsacademy.authenticationservice.dto.responsedto.UserUpdateResponseDto;
 import com.dsacademy.authenticationservice.entity.User;
@@ -79,5 +80,21 @@ public class UserMapper {
         userResponse.setCreatedAt(user.getCreatedAt());
         userResponse.setUpdatedAt(user.getUpdatedAt());
         return userResponse;
+    }
+
+    /**
+     * Преобразует сущность {@link User} в {@link UserRequestDto}.
+     *
+     * @param user сущность пользователя
+     * @return DTO пользователя.
+     */
+    public static UserRequestDto toDto(User user) {
+        return user == null ? null : UserRequestDto.builder()
+                .id(user.getId())
+                .username(user.getUsername())
+                .email(user.getEmail())
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
+                .build();
     }
 }

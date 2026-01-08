@@ -4,8 +4,7 @@ import com.dsacademy.authenticationservice.dto.requestdto.RegistryRequestDto;
 import com.dsacademy.authenticationservice.dto.requestdto.UpdateUserRequestDto;
 import com.dsacademy.authenticationservice.dto.responsedto.LoginResponseDto;
 import com.dsacademy.authenticationservice.dto.responsedto.TokenResponseDto;
-import com.dsacademy.authenticationservice.dto.responsedto.UserResponseDto;
-import com.dsacademy.authenticationservice.dto.responsedto.UserUpdateResponseDto;
+import com.dsacademy.authenticationservice.entity.User;
 
 /**
  * Сервис для управления пользователями и работы с Keycloak.
@@ -20,7 +19,7 @@ public interface UserService {
      * @param requestDto DTO с данными регистрации
      * @return DTO с информацией о пользователе
      */
-    UserResponseDto registerUser(RegistryRequestDto requestDto);
+    User registerUser(RegistryRequestDto requestDto);
 
     /**
      * Обновляет данные пользователя.
@@ -29,7 +28,7 @@ public interface UserService {
      * @param dto        DTO с обновлёнными данными
      * @return DTO с обновлённой информацией о пользователе
      */
-    UserUpdateResponseDto updateUser(String keycloakId, UpdateUserRequestDto dto);
+    User updateUser(String keycloakId, UpdateUserRequestDto dto);
 
 
     /**
@@ -50,4 +49,10 @@ public interface UserService {
      */
     LoginResponseDto loginWithPassword(String username, String password);
 
+    /**
+     * Сохраняет пользователя.
+     *
+     * @param user сущность пользователя для сохранения
+     */
+    void save(User user);
 }

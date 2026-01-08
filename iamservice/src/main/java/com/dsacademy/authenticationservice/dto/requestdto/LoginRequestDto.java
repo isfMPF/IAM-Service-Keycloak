@@ -9,6 +9,8 @@ import lombok.Setter;
 
 /**
  * DTO для запроса аутентификации пользователя.
+ *
+ * @author Pochoev M.
  */
 @Getter
 @Setter

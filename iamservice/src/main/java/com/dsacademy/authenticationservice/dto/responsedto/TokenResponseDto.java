@@ -4,6 +4,8 @@ import lombok.*;
 
 /**
  * DTO для ответа с JWT-токенами и временем их жизни.
+ *
+ * @author Pochoev M.
  */
 @Data
 @Builder
